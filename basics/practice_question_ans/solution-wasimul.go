@@ -35,7 +35,7 @@ func main() {
 		defer fmt.Println(i)
 	}
 	/*
-	defer is a LIFO, or a stack - it is guaranteed to executed in reverse order. 
+	defer is a LIFO, or a stack - it is guaranteed to executed in reverse order.
 	It gets the first defer and puts it on some internal stack (probably, I don't know the gory details)
 	and then puts the next defer on top of that one, and then when it hits the end of the function, it unwinds, starting at the top.
 	*/
