@@ -2,62 +2,36 @@ package main
 
 import (
 	"fmt"
-	"strings"
 )
 
 // ============================================================
 // TOPIC: Go Basics - Variables, Types, Control Flow, Strings
 // ============================================================
+// Q1: constant declare
+const maxRetries = 5
 
-// --- EXAMPLE ---
+// Q2: isEven function
+func isEven(n int) bool {
+	return n%2 == 0
+}
 
-var course = "Go 101" // package-level variable
+// Q3: greet function
+func greet(name string) string {
+	return fmt.Sprintf("Hello, %s! Welcome to Golang.", name)
+}
 
+// Q4: main function to print the results
 func main() {
-	fmt.Println("Welcome to", course)
+	fmt.Println("maxRetries:", maxRetries)
 
-	// Variables & short declaration
-	name := "Ada"
-	age := 25
-	isStudent := true
-	fmt.Printf("name=%s age=%d student=%t\n", name, age, isStudent)
+	fmt.Println("isEven(0) =", isEven(0))
+	fmt.Println("isEven(1) =", isEven(1))
+	fmt.Println("isEven(2) =", isEven(2))
 
-	// String formatting
-	greeting := fmt.Sprintf("Hello, %s!", strings.ToUpper(name))
-	fmt.Println(greeting)
-
-	// Multiple return values + error handling
-	result, err := add(21, 21)
-	if err != nil {
-		fmt.Println("add error:", err)
-		return
-	}
-	fmt.Println("21 + 21 =", result)
-
-	// Switch statement (no break needed in Go)
-	switch {
-	case result > 50:
-		fmt.Println("Big number!")
-	case result == 42:
-		fmt.Println("The answer to everything!")
-	default:
-		fmt.Println("Just a number:", result)
-	}
-
-	// For loop + defer (LIFO order)
-	for i := 0; i < 3; i++ {
-		defer fmt.Println("deferred:", i)
-		fmt.Println("loop iteration:", i)
-	}
+	fmt.Println(greet("Habibulla"))
 }
 
-func add(a, b int) (int, error) {
-	sum := a + b
-	if sum < 0 {
-		return 0, fmt.Errorf("negative sum: %d", sum)
-	}
-	return sum, nil
-}
+
 
 // ============================================================
 // PRACTICE QUESTIONS
