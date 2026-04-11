@@ -65,13 +65,46 @@ func add(a, b int) (int, error) {
 //
 // Q1: Declare a constant called `maxRetries` with value 5.
 //     Print it inside main().
-//
+
+package main
+
+import "fmt"
+
+func main() {
+    const maxRetries = 5
+    fmt.Println("Maxretries:", maxRetries)
+}
 // Q2: Write a function `isEven(n int) bool` that returns true
 //     if n is even. Call it from main() with a few test values.
-//
+
+package main
+
+import "fmt"
+
+
+func isEven(n int) bool {
+    return n%2 == 0
+}
+
+func main() {
+    fmt.Println(isEven(2)) 
+    fmt.Println(isEven(5)) 
+    fmt.Println(isEven(10)) 
+}
 // Q3: Write a function `greet(name string) string` that returns
 //     "Hello, <name>! Welcome to Go 101." using fmt.Sprintf.
-//
+package main
+
+import "fmt"
+
+func greet(name string) string {
+    return fmt.Sprintf("Hello, %s! Welcome to Go 101.", name)
+}
+
+func main() {
+    message := greet("Ashfaq")
+    fmt.Println(message)
+}
 // Q4: Use a for loop to print numbers 1 to 10. Skip even
 //     numbers using `continue`.
 //
