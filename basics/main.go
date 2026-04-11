@@ -14,7 +14,18 @@ import (
 var course = "Go 101" // package-level variable
 
 func main() {
+	// Q1 Answer
+	const maxRetries = 5
+	fmt.Println("Max retries:", maxRetries)
+
 	fmt.Println("Welcome to", course)
+
+	// Q2 Answer (Test)
+	fmt.Println("isEven(4):", isEven(4))
+	fmt.Println("isEven(5):", isEven(5))
+
+	// Q3 Answer (Test)
+	fmt.Println(greet("Alice"))
 
 	// Variables & short declaration
 	name := "Ada"
@@ -57,6 +68,16 @@ func add(a, b int) (int, error) {
 		return 0, fmt.Errorf("negative sum: %d", sum)
 	}
 	return sum, nil
+}
+
+// Q2 Answer
+func isEven(n int) bool {
+	return n%2 == 0
+}
+
+// Q3 Answer
+func greet(name string) string {
+	return fmt.Sprintf("Hello, %s! Welcome to Go 101.", name)
 }
 
 // ============================================================
