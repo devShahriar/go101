@@ -77,25 +77,26 @@ func main() {
 // Q2: Write a function `isEven(n int) bool` that returns true
 //     if n is even. Call it from main() with a few test values.
 //
-
+package main
 
 import "fmt"
 
-
+// function definition
 func isEven(n int) bool {
     return n%2 == 0
 }
 
 func main() {
-    fmt.Println(isEven(2)) 
-    fmt.Println(isEven(5)) 
-    fmt.Println(isEven(10)) 
+    fmt.Println(isEven(2)) // true
+    fmt.Println(isEven(5)) // false
+    fmt.Println(isEven(10)) // true
 }
 // Q3: Write a function `greet(name string) string` that returns
 //     "Hello, <name>! Welcome to Go 101." using fmt.Sprintf.
 //package main
+package main
 
-
+import "fmt"
 
 func greet(name string) string {
     return fmt.Sprintf("Hello, %s! Welcome to Go 101.", name)
