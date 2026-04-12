@@ -10,8 +10,10 @@ import (
 // ============================================================
 
 // --- EXAMPLE ---
-
 var course = "Go 101" // package-level variable
+
+const participator = "Mehedi Hasan"
+const maxRetries int8 = 5
 
 func main() {
 	fmt.Println("Welcome to", course)
@@ -49,6 +51,58 @@ func main() {
 		defer fmt.Println("deferred:", i)
 		fmt.Println("loop iteration:", i)
 	}
+
+	// Starts
+	fmt.Println("\n===================================")
+	fmt.Printf("  Participator: %s\n", participator)
+	fmt.Println("===================================")
+
+	// Question 1
+	fmt.Println("\nQuestion 1:")
+	fmt.Println("-------------------")
+
+	fmt.Println("Max Retries: ", maxRetries)
+
+	// Question 2
+	fmt.Println("\nQuestion 2:")
+	fmt.Println("-------------------")
+
+	randomNumbers := []int{10, 11, 12, 13}
+	for _, n := range randomNumbers {
+		fmt.Printf("%d is an even number: %t\n", n, isEven(n))
+	}
+
+	// Question 3
+	fmt.Println("\nQuestion 3:")
+	fmt.Println("-------------------")
+
+	fmt.Println(greet(participator))
+
+	// Question 4
+	fmt.Println("\nQuestion 4:")
+	fmt.Println("-------------------")
+
+	for i := 1; i <= 10; i++ {
+		if isEven(i) {
+			continue
+		}
+		println(i)
+	}
+
+	// Question 5
+	fmt.Println("\nQuestion 5:")
+	fmt.Println("-------------------")
+
+	day := "Wednesday"
+
+	switch day {
+	case "Monday", "Tuesday", "Wednesday", "Thursday", "Friday":
+		fmt.Println(day, "is a weekday")
+	case "Saturday", "Sunday":
+		fmt.Println(day, "is a weekend")
+	default:
+		fmt.Println("Invalid day")
+	}
 }
 
 func add(a, b int) (int, error) {
@@ -57,6 +111,14 @@ func add(a, b int) (int, error) {
 		return 0, fmt.Errorf("negative sum: %d", sum)
 	}
 	return sum, nil
+}
+
+func isEven(n int) bool {
+	return n%2 == 0
+}
+
+func greet(name string) string {
+	return fmt.Sprintf("Hello, %s! Welcome to Go 101.", name)
 }
 
 // ============================================================
