@@ -1,9 +1,6 @@
 package main
 
-import (
-	"fmt"
-	"strings"
-)
+import "fmt"
 
 // ============================================================
 // TOPIC: Go Basics - Variables, Types, Control Flow, Strings
@@ -11,53 +8,53 @@ import (
 
 // --- EXAMPLE ---
 
-var course = "Go 101" // package-level variable
+// var course = "Go 101" // package-level variable
 
-func main() {
-	fmt.Println("Welcome to", course)
+// func main() {
+// 	fmt.Println("Welcome to", course)
 
-	// Variables & short declaration
-	name := "Ada"
-	age := 25
-	isStudent := true
-	fmt.Printf("name=%s age=%d student=%t\n", name, age, isStudent)
+// 	// Variables & short declaration
+// 	name := "Ada"
+// 	age := 25
+// 	isStudent := true
+// 	fmt.Printf("name=%s age=%d student=%t\n", name, age, isStudent)
 
-	// String formatting
-	greeting := fmt.Sprintf("Hello, %s!", strings.ToUpper(name))
-	fmt.Println(greeting)
+// 	// String formatting
+// 	greeting := fmt.Sprintf("Hello, %s!", strings.ToUpper(name))
+// 	fmt.Println(greeting)
 
-	// Multiple return values + error handling
-	result, err := add(21, 21)
-	if err != nil {
-		fmt.Println("add error:", err)
-		return
-	}
-	fmt.Println("21 + 21 =", result)
+// 	// Multiple return values + error handling
+// 	result, err := add(21, 21)
+// 	if err != nil {
+// 		fmt.Println("add error:", err)
+// 		return
+// 	}
+// 	fmt.Println("21 + 21 =", result)
 
-	// Switch statement (no break needed in Go)
-	switch {
-	case result > 50:
-		fmt.Println("Big number!")
-	case result == 42:
-		fmt.Println("The answer to everything!")
-	default:
-		fmt.Println("Just a number:", result)
-	}
+// 	// Switch statement (no break needed in Go)
+// 	switch {
+// 	case result > 50:
+// 		fmt.Println("Big number!")
+// 	case result == 42:
+// 		fmt.Println("The answer to everything!")
+// 	default:
+// 		fmt.Println("Just a number:", result)
+// 	}
 
-	// For loop + defer (LIFO order)
-	for i := 0; i < 3; i++ {
-		defer fmt.Println("deferred:", i)
-		fmt.Println("loop iteration:", i)
-	}
-}
+// 	// For loop + defer (LIFO order)
+// 	for i := 0; i < 3; i++ {
+// 		defer fmt.Println("deferred:", i)
+// 		fmt.Println("loop iteration:", i)
+// 	}
+// }
 
-func add(a, b int) (int, error) {
-	sum := a + b
-	if sum < 0 {
-		return 0, fmt.Errorf("negative sum: %d", sum)
-	}
-	return sum, nil
-}
+// func add(a, b int) (int, error) {
+// 	sum := a + b
+// 	if sum < 0 {
+// 		return 0, fmt.Errorf("negative sum: %d", sum)
+// 	}
+// 	return sum, nil
+// }
 
 // ============================================================
 // PRACTICE QUESTIONS
@@ -86,3 +83,60 @@ func add(a, b int) (int, error) {
 //     (Answer: 2, 1, 0 - defer is LIFO)
 //
 // ============================================================
+const maxRetries int8 = 5
+
+func main() {
+	fmt.Println(maxRetries)
+
+	numbers := []int{4, 5, 6, 7, 3}
+
+	for _, n := range numbers {
+		if isEven(n) {
+			fmt.Printf("The number %d is even.\n", n)
+		} else {
+			fmt.Printf("The number %d is odd\n", n)
+		}
+
+	}
+
+	friends := []string{"Chitano", "Tuhin", "Taiabur"}
+
+	for _, f := range friends {
+		fmt.Println(greet(f))
+	}
+
+	for i := 1; i <= 10; i++ {
+		if isEven(i) {
+			continue
+		}
+
+		fmt.Println(i)
+	}
+
+	days := []string{"Saturday", "Sunday", "Monday", "Tuesday", "Wednessday", "Trusday", "Friday"}
+
+	for _, day := range days {
+		switch day {
+		case "Saturday", "Sunday":
+			fmt.Println("Weekend")
+		case "Monday", "Tuesday", "Wednessday", "Trusday", "Friday":
+			fmt.Println("Weekday")
+		default:
+			fmt.Println("Invalid day")
+		}
+	}
+
+	for i := 0; i < 3; i++ {
+		defer fmt.Println(i)
+	}
+
+}
+
+func isEven(n int) bool {
+	return n%2 == 0
+}
+
+func greet(name string) string {
+	msg := fmt.Sprint("Hello ", name, "! Welcome to Go 101.")
+	return msg
+}
